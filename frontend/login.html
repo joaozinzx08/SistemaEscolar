@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Login Escolar</title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="login-body">
+
+  <div class="login-card">
+
+    <h1>🎓 SchoolHub</h1>
+
+    <p id="tipoLogin">
+      Portal do Aluno
+    </p>
+
+    <form id="loginForm">
+
+      <input
+        type="email"
+        id="email"
+        placeholder="Digite seu email"
+        required
+      >
+
+      <input
+        type="password"
+        id="senha"
+        placeholder="Digite sua senha"
+        required
+      >
+
+      <button type="submit" id="botaoLogin">
+        Entrar como aluno
+      </button>
+
+    </form>
+
+    <a href="#" class="admin-link" id="trocarLogin">
+      Sou administrador
+    </a>
+
+  </div>
+
+  <script>
+
+    let modoAdmin = false;
+
+    const trocarLogin = document.getElementById("trocarLogin");
+
+    const tipoLogin = document.getElementById("tipoLogin");
+
+    const botaoLogin = document.getElementById("botaoLogin");
+
+    const loginForm = document.getElementById("loginForm");
+
+    trocarLogin.addEventListener("click", () => {
+
+      modoAdmin = !modoAdmin;
+
+      if (modoAdmin) {
+
+        tipoLogin.innerText = "Portal Administrativo";
+
+        botaoLogin.innerText = "Entrar como administrador";
+
+        trocarLogin.innerText = "Sou aluno";
+
+      }
+
+      else {
+
+        tipoLogin.innerText = "Portal do Aluno";
+
+        botaoLogin.innerText = "Entrar como aluno";
+
+        trocarLogin.innerText = "Sou administrador";
+
+      }
+
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
+
+      e.preventDefault();
+
+      const email = document.getElementById("email").value;
+
+      const senha = document.getElementById("senha").value;
+
+      const resposta = await fetch("/login", {
+
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+
+          email: email,
+          senha: senha,
+
+          tipo: modoAdmin
+            ? "admin"
+            : "aluno"
+
+        })
+
+      });
+
+      const dados = await resposta.json();
+
+      if (!resposta.ok) {
+
+        alert(dados.mensagem);
+
+        return;
+
+      }
+
+      if (dados.usuario.tipo === "admin") {
+
+        window.location.href = "/index.html";
+
+      }
+
+      else {
+
+        window.location.href = "/alunos.html";
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>

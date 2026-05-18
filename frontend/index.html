@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SchoolHub</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="app">
+
+    <aside class="sidebar">
+
+      <h2>🎓 SchoolHub</h2>
+
+      <nav>
+        <a class="active">Dashboard</a>
+        <a>Alunos</a>
+        <a>Professores</a>
+        <a>Notas</a>
+        <a>Financeiro</a>
+      </nav>
+
+    </aside>
+
+    <main class="main">
+
+      <header>
+        <input type="text" placeholder="Pesquisar...">
+
+        <div class="perfil">
+          <span>João Gabriel</span>
+        </div>
+      </header>
+
+      <section class="cards">
+
+        <div class="card purple">
+          <h3>1248</h3>
+          <p>Alunos</p>
+        </div>
+
+        <div class="card yellow">
+          <h3>84</h3>
+          <p>Professores</p>
+        </div>
+
+        <div class="card blue">
+          <h3>92%</h3>
+          <p>Frequência</p>
+        </div>
+
+        <div class="card green">
+          <h3>7.8</h3>
+          <p>Média Geral</p>
+        </div>
+
+      </section>
+
+      <section class="charts">
+
+        <div class="panel">
+          <h3>Alunos</h3>
+          <canvas id="pizza"></canvas>
+        </div>
+
+        <div class="panel">
+          <h3>Frequência</h3>
+          <canvas id="barra"></canvas>
+        </div>
+
+      </section>
+<section class="panel">
+  <h3>Cadastrar aluno</h3>
+
+  <form id="formAluno" class="form">
+    <input type="hidden" id="alunoId">
+
+    <input type="text" id="nome" placeholder="Nome do aluno" required>
+    <input type="text" id="turma" placeholder="Turma" required>
+    <input type="number" id="nota1" placeholder="Nota 1" required>
+    <input type="number" id="nota2" placeholder="Nota 2" required>
+
+    <button type="submit">Salvar aluno</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h3>Alunos cadastrados</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Turma</th>
+        <th>Média</th>
+        <th>Status</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+
+    <tbody id="listaAlunos"></tbody>
+  </table>
+
+</section>
+
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
